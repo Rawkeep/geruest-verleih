@@ -1,0 +1,13 @@
+{
+  "name": "Steiger Gerüstverleih GmbH",
+  "short_name": "Steiger Gerüst",
+  "description": "Gerüste mieten in der Region Rhein-Main — online anfragen.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16191d",
+  "theme_color": "#16191d",
+  "lang": "de",
+  "icons": [
+    { "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

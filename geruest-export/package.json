@@ -1,0 +1,47 @@
+{
+  "name": "geruestwerk-rheinmain",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Website mit Online-Mietsystem für GerüstWerk Rhein-Main GmbH — Gerüstverleih, Auf- und Abbau im Rhein-Main-Gebiet.",
+  "author": "GerüstWerk Rhein-Main GmbH",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n web,api -c blue,green \"vite\" \"node --watch server/index.js\"",
+    "dev:web": "vite",
+    "dev:api": "node --watch server/index.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "seed": "node server/seed.js",
+    "start": "node server/index.js",
+    "docker:build": "docker build -t geruestwerk .",
+    "docker:up": "docker compose up -d --build"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "vite": "^8.0.1"
+  }
+}

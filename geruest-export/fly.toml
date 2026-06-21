@@ -1,0 +1,51 @@
+# ===============================================================
+# Steiger Gerüstverleih — Fly.io App (Express + gebautes Frontend, eine Origin)
+#
+# SQLite-Volume `gw_data` → /data hält Mietanfragen/Buchungen über Restarts und
+# auto-stop hinweg. Einmalig anlegen:
+#   fly volumes create gw_data --region fra --size 1 -a steiger-geruestverleih
+#
+# Secrets (NIE im Repo) via `fly secrets set`:
+#   ADMIN_TOKEN  (Pflicht für /admin)
+#   RESEND_API_KEY, MAIL_FROM, MAIL_TO_INTERNAL  (optional, für E-Mail-Versand)
+#
+# App-Name muss global eindeutig sein — bei Bedarf hier + in den Befehlen anpassen.
+# ===============================================================
+app = "steiger-geruestverleih"
+primary_region = "fra"   # Frankfurt — kürzeste Wege für DE-Besucher
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  DB_PATH = "/data/geruestwerk.db"
+
+[[mounts]]
+  source = "gw_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1   # 1 = immer sofort erreichbar (kein Kaltstart). 0 = günstiger.
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+[[http_service.checks]]
+  grace_period = "5s"
+  interval = "30s"
+  method = "GET"
+  path = "/healthz"
+  timeout = "4s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
