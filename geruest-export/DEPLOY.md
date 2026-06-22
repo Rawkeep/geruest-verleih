@@ -108,7 +108,9 @@ fly certs show geruestwerk-rheinmain.de -a geruestwerk-rheinmain
 
 ## 4. Automatischer Deploy bei jedem Push (GitHub Actions)
 
-Workflow: `.github/workflows/deploy.yml` — deployt bei Push auf `main`.
+Workflow: `.github/workflows/deploy.yml` (an der **Repo-Wurzel**, da der Code im
+Unterordner `geruest-export/` liegt; der Deploy-Schritt nutzt `working-directory:
+geruest-export`) — deployt bei Push auf `main`, der `geruest-export/**` ändert.
 
 ```bash
 # Deploy-Token erzeugen
