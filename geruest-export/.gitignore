@@ -1,0 +1,21 @@
+# Abhängigkeiten
+node_modules/
+
+# Build-Artefakte
+dist/
+
+# Laufzeit-Daten (SQLite-DB wird beim Start neu angelegt/geseedet)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Umgebung / Secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS
+*.log
+.DS_Store

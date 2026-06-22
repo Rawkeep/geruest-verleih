@@ -18,7 +18,7 @@ curl -L https://fly.io/install.sh | sh        # macOS/Linux
 fly auth login
 ```
 
-In `fly.toml` ist der App-Name `steiger-geruestverleih` voreingestellt — er muss
+In `fly.toml` ist der App-Name `geruestwerk-rheinmain` voreingestellt — er muss
 **global eindeutig** sein. Bei „name taken" einfach anpassen (auch in den Befehlen unten).
 
 ---
@@ -27,20 +27,20 @@ In `fly.toml` ist der App-Name `steiger-geruestverleih` voreingestellt — er mu
 
 ```bash
 # App aus vorhandener fly.toml registrieren (ohne sofortigen Deploy)
-fly apps create steiger-geruestverleih
+fly apps create geruestwerk-rheinmain
 
 # Persistentes Volume für die SQLite-DB (Katalog + Mietanfragen)
-fly volumes create gw_data --region fra --size 1 -a steiger-geruestverleih
+fly volumes create gw_data --region fra --size 1 -a geruestwerk-rheinmain
 
 # Pflicht: Admin-Token für /admin (sicheres Token erzeugen)
-fly secrets set ADMIN_TOKEN="$(node -e "console.log(require('crypto').randomBytes(24).toString('hex'))")" -a steiger-geruestverleih
+fly secrets set ADMIN_TOKEN="$(node -e "console.log(require('crypto').randomBytes(24).toString('hex'))")" -a geruestwerk-rheinmain
 
 # Optional: E-Mail-Versand der Anfragen über Resend
 fly secrets set \
   RESEND_API_KEY=re_xxx \
-  MAIL_FROM="Steiger Gerüstverleih <anfrage@ihre-domain.de>" \
-  MAIL_TO_INTERNAL="info@ihre-domain.de" \
-  -a steiger-geruestverleih
+  MAIL_FROM="GerüstWerk Rhein-Main <anfrage@geruestwerk-rheinmain.de>" \
+  MAIL_TO_INTERNAL="info@geruestwerk-rheinmain.de" \
+  -a geruestwerk-rheinmain
 ```
 
 ---
@@ -51,7 +51,7 @@ fly secrets set \
 fly deploy
 ```
 
-Danach läuft die Seite unter `https://steiger-geruestverleih.fly.dev`. Prüfen:
+Danach läuft die Seite unter `https://geruestwerk-rheinmain.fly.dev`. Prüfen:
 
 ```bash
 fly status
@@ -75,16 +75,16 @@ fly open
 Fly stellt das TLS-Zertifikat selbst aus. Cloudflare-Einträge auf **„DNS only" (graue Wolke)**.
 
 ```bash
-fly certs add ihre-domain.de        -a steiger-geruestverleih
-fly certs add www.ihre-domain.de    -a steiger-geruestverleih
+fly certs add geruestwerk-rheinmain.de        -a geruestwerk-rheinmain
+fly certs add www.geruestwerk-rheinmain.de    -a geruestwerk-rheinmain
 ```
 
 `fly certs add` zeigt die nötigen DNS-Einträge — **genau so** in Cloudflare anlegen, typischerweise:
 
 | Typ | Name | Inhalt | Proxy |
 |---|---|---|---|
-| CNAME | `@` (bzw. `ihre-domain.de`) | `steiger-geruestverleih.fly.dev` | **DNS only** |
-| CNAME | `www` | `steiger-geruestverleih.fly.dev` | **DNS only** |
+| CNAME | `@` (bzw. `geruestwerk-rheinmain.de`) | `geruestwerk-rheinmain.fly.dev` | **DNS only** |
+| CNAME | `www` | `geruestwerk-rheinmain.fly.dev` | **DNS only** |
 
 (Cloudflare unterstützt CNAME am Root via „CNAME-Flattening". Folge bei abweichender
 Ausgabe immer dem, was `fly certs add` ausgibt — z. B. einem `_acme-challenge`-Eintrag.)
@@ -92,7 +92,7 @@ Ausgabe immer dem, was `fly certs add` ausgibt — z. B. einem `_acme-challenge`
 Status prüfen, bis „Issued":
 
 ```bash
-fly certs show ihre-domain.de -a steiger-geruestverleih
+fly certs show geruestwerk-rheinmain.de -a geruestwerk-rheinmain
 ```
 
 ### 3.3 Variante B — mit Cloudflare-Proxy (orange Wolke, optional)
@@ -101,7 +101,7 @@ fly certs show ihre-domain.de -a steiger-geruestverleih
 3. **SSL/TLS → Overview → „Full (strict)"** wählen.
 
 ### 3.4 Nach dem Verbinden anpassen
-- `public/robots.txt` und `public/sitemap.xml` (`https://ihre-domain.de`)
+- `public/robots.txt` und `public/sitemap.xml` (`https://geruestwerk-rheinmain.de`)
 - `index.html` (`canonical`, OG-`url`/`image`) und `src/config/site.js` (`domain`, `url`)
 
 ---
@@ -112,7 +112,7 @@ Workflow: `.github/workflows/deploy.yml` — deployt bei Push auf `main`.
 
 ```bash
 # Deploy-Token erzeugen
-fly tokens create deploy -a steiger-geruestverleih
+fly tokens create deploy -a geruestwerk-rheinmain
 ```
 
 Den ausgegebenen Token (`FlyV1 …`) in GitHub hinterlegen:
@@ -129,7 +129,7 @@ Danach genügt `git push` auf `main`; den Fortschritt zeigt der **Actions**-Tab.
 
 ```bash
 fly deploy                       # nach Codeänderungen
-fly secrets set MAIL_TO_INTERNAL=neu@ihre-domain.de -a steiger-geruestverleih
+fly secrets set MAIL_TO_INTERNAL=neu@geruestwerk-rheinmain.de -a geruestwerk-rheinmain
 fly scale show
 fly scale count 1                # Anzahl Maschinen
 ```

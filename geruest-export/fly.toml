@@ -1,9 +1,9 @@
 # ===============================================================
-# Steiger Gerüstverleih — Fly.io App (Express + gebautes Frontend, eine Origin)
+# GerüstWerk Rhein-Main — Fly.io App (Express + gebautes Frontend, eine Origin)
 #
 # SQLite-Volume `gw_data` → /data hält Mietanfragen/Buchungen über Restarts und
 # auto-stop hinweg. Einmalig anlegen:
-#   fly volumes create gw_data --region fra --size 1 -a steiger-geruestverleih
+#   fly volumes create gw_data --region fra --size 1 -a geruestwerk-rheinmain
 #
 # Secrets (NIE im Repo) via `fly secrets set`:
 #   ADMIN_TOKEN  (Pflicht für /admin)
@@ -11,7 +11,7 @@
 #
 # App-Name muss global eindeutig sein — bei Bedarf hier + in den Befehlen anpassen.
 # ===============================================================
-app = "steiger-geruestverleih"
+app = "geruestwerk-rheinmain"
 primary_region = "fra"   # Frankfurt — kürzeste Wege für DE-Besucher
 
 [build]

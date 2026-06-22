@@ -1,13 +1,15 @@
-# Steiger Gerüstverleih GmbH — Website mit Online-Mietsystem
+# GerüstWerk Rhein-Main GmbH — Website mit Online-Mietsystem
 
 Mehrseitige Website für einen Gerüstverleih (GmbH) im Rhein-Main-Gebiet mit
 **Online-Mietsystem**: Gerüst-Katalog, Verfügbarkeitsprüfung, Mietkorb,
 unverbindliche Mietanfrage und geschützter Admin-Bereich. Ausgelegt für Deployment
 auf **Fly.io** mit **Cloudflare** als DNS/CDN und eigener Domain.
 
-> ⚠️ Firmenname, Domain, Adresse, Impressum/Datenschutz sind **Platzhalter** aus
-> einer Vorlage. Vor dem Livegang ersetzen (siehe unten) und die Rechtstexte
-> anwaltlich prüfen lassen.
+> ⚠️ Firmenname, Domain, Adresse und Impressum/Datenschutz sind ein konsistenter,
+> **fiktiver Demo-Auftritt** (GerüstWerk Rhein-Main GmbH). Telefonnummer, HRB,
+> USt-IdNr. und Geschäftsführer sind frei erfunden. Vor einem echten Livegang
+> durch die tatsächlichen Angaben ersetzen (zentral in `src/config/site.js`) und
+> die Rechtstexte anwaltlich prüfen lassen.
 
 ## Stack
 
@@ -58,10 +60,15 @@ Kennzahlen). Zusätzlich anpassen:
 
 - `index.html` (Title, Description, OG-Tags, `canonical`)
 - `public/robots.txt`, `public/sitemap.xml` (echte Domain)
+- `public/manifest.webmanifest` (App-Name)
+- `server/mail.js` (Absender + Fußzeile der E-Mails)
 - `fly.toml` (eindeutiger App-Name)
 - Preise/Bestand/Texte des Katalogs in `server/seed.js`
 
-Volltextsuche nach: `Steiger`, `ihre-domain.de`, `Musterstraße`, `000 000`, `HRB 000000`.
+Volltextsuche zur Kontrolle nach: `geruestwerk-rheinmain.de`, `GerüstWerk`,
+`Industriestraße`, `HRB 98765`, `Andreas Berger`.
+
+
 
 ## Deployment
 

@@ -148,7 +148,7 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="section-head center">
-            <p className="eyebrow" style={{ justifyContent: "center" }}>Warum Steiger</p>
+            <p className="eyebrow" style={{ justifyContent: "center" }}>Warum GerüstWerk</p>
             <h2>Verlässlich von der Anfrage bis zum Abbau</h2>
           </div>
           <div className="grid grid-4">
