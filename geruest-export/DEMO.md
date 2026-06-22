@@ -43,11 +43,20 @@ Legt 3 realistische Mietanfragen (eine davon „bestätigt") + 1 Kontaktnachrich
    → Live-Preisschätzung (Wochenrabatt ab 7 Tagen), Verfügbarkeitsprüfung.
 4. **Mietanfrage** (`/mietanfrage`) — Kundendaten, Lieferung vs. Selbstabholung,
    DSGVO-Einwilligung → Absenden → **Bestätigungsseite mit Referenznummer**.
-5. **Admin** (`/admin`) — mit Token anmelden → Anfragen einsehen, **Status setzen**
-   (angefragt → bestätigt → abgeschlossen), nach Status filtern, **CSV-Export**.
+5. **Admin** (`/admin`) — mit Token anmelden → **Besucherstatistik** (gesamt/heute)
+   oben, Anfragen einsehen, **Status setzen** (angefragt → bestätigt → abgeschlossen),
+   nach Status filtern, **CSV-Export**.
 
 ## Gut zu wissen
 
+- **Besucherzähler:** Jeder öffentliche Besuch wird server-seitig gezählt (SQLite,
+  ein Tageszähler — keine IPs/Cookies Dritter, DSGVO-freundlich). Die Zahlen sieht
+  **nur der Betreiber** im Admin-Bereich, nicht die Besucher. Demo-Verlauf seeden:
+  `node seed-visits.mjs` (steckt auch in `seed-demo-bookings.sh`).
+- **SEO:** Pro-Seite Title/Description, `canonical`, Open-Graph-Tags, `robots.txt`,
+  `sitemap.xml` und **Schema.org-LocalBusiness** (JSON-LD, per CSP-Hash freigegeben).
+  Echtes Ranking entsteht erst nach Deploy auf die echte Domain + Eintrag in der
+  Google Search Console (Sitemap einreichen).
 - **Preise sind Server-Wahrheit:** Die Live-Schätzung im Korb dient nur der Anzeige;
   beim Absenden rechnet der Server verbindlich nach (`server/pricing.js`).
 - **Verfügbarkeit** berücksichtigt überlappende Anfragen im gewählten Zeitraum.

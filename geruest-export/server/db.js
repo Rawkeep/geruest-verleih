@@ -89,6 +89,11 @@ export function db() {
       created_at  TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS visits (
+      day   TEXT PRIMARY KEY,            -- YYYY-MM-DD
+      count INTEGER NOT NULL DEFAULT 0
+    );
+
     CREATE INDEX IF NOT EXISTS idx_items_product ON booking_items(product_id);
     CREATE INDEX IF NOT EXISTS idx_bookings_dates ON bookings(start_date, end_date);
   `);
@@ -222,6 +227,19 @@ export function createInquiry(q) {
 
 export function listInquiries() {
   return db().prepare("SELECT * FROM inquiries ORDER BY created_at DESC").all();
+}
+
+// ─── Besucherzähler (DSGVO-freundlich: nur ein Tageszähler, keine IPs/Cookies) ───
+export function recordVisit(day) {
+  db()
+    .prepare("INSERT INTO visits (day, count) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET count = count + 1")
+    .run(day);
+}
+
+export function visitStats(day) {
+  const total = db().prepare("SELECT COALESCE(SUM(count), 0) AS n FROM visits").get().n;
+  const today = db().prepare("SELECT COALESCE(count, 0) AS n FROM visits WHERE day = ?").get(day).n;
+  return { total, today };
 }
 
 function safeJson(s, fallback) {

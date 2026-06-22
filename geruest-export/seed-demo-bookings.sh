@@ -18,4 +18,7 @@ REF=$(curl -s -H "x-admin-token: $TOK" "$BASE/api/admin/bookings" | node -e 'let
 
 curl -s -X POST "$BASE/api/contact" -H "Content-Type: application/json" -d '{"name":"Sandra Vogel","email":"s.vogel@architektur-vogel.de","phone":"0691122334","message":"Brauchen wir für ein Neubauprojekt in Offenbach ab September ein Angebot für Fassadengerüst?"}' >/dev/null
 
+# Glaubwürdigen Besucher-Verlauf für den Footer-Zähler seeden.
+DB_PATH="${DB_PATH:-./data/geruestwerk.db}" node "$(dirname "$0")/seed-visits.mjs"
+
 echo "Demo-Daten angelegt. Admin: $BASE/admin (Token: $TOK)"

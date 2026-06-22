@@ -26,10 +26,12 @@ export const api = {
   availability: (payload) => request("/api/availability", { method: "POST", body: payload }),
   createBooking: (payload) => request("/api/bookings", { method: "POST", body: payload }),
   contact: (payload) => request("/api/contact", { method: "POST", body: payload }),
+  recordVisit: () => request("/api/visit", { method: "POST" }),
   // Admin
   adminBookings: (token, status) =>
     request(`/api/admin/bookings${status ? `?status=${status}` : ""}`, { headers: { "x-admin-token": token } }),
   adminInquiries: (token) => request("/api/admin/inquiries", { headers: { "x-admin-token": token } }),
+  adminStats: (token) => request("/api/admin/stats", { headers: { "x-admin-token": token } }),
   adminSetStatus: (token, ref, status) =>
     request(`/api/admin/bookings/${encodeURIComponent(ref)}`, {
       method: "PATCH",
