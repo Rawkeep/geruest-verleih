@@ -63,10 +63,13 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>© {year} {SITE.legal.company}. Alle Rechte vorbehalten.</span>
-          <span style={{ display: "flex", gap: "1rem" }}>
+          <span style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
             <Link to="/impressum">Impressum</Link>
             <Link to="/datenschutz">Datenschutz</Link>
             <Link to="/agb">AGB</Link>
+            <span style={{ opacity: 0.7 }}>
+              Realisierung: <a href="https://rawkeep.com" target="_blank" rel="noopener" style={{ color: "inherit" }}>Rawkeep</a>
+            </span>
           </span>
         </div>
       </div>
