@@ -1,0 +1,23 @@
+# Build-Kontext schlank halten — wird im Image ohnehin frisch erzeugt/installiert.
+node_modules
+dist
+data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Lokales / Tooling, im Container nicht gebraucht
+.git
+.github
+.env
+.env.*
+*.log
+.DS_Store
+
+# Demo-/Doku-Artefakte gehören nicht ins Produktions-Image
+DEMO.md
+DEPLOY.md
+start-demo.sh
+seed-demo-bookings.sh
+seed-visits.mjs

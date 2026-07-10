@@ -1,6 +1,7 @@
 import { useRouter, matchPath } from "./router.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
+import { useTrackVisit } from "./hooks/useTrackVisit.js";
 
 import Home from "./pages/Home.jsx";
 import Katalog from "./pages/Katalog.jsx";
@@ -44,6 +45,7 @@ function render(path) {
 
 export default function App() {
   const { path } = useRouter();
+  useTrackVisit();
   return (
     <>
       <a href="#main" className="skip-link">Zum Inhalt springen</a>

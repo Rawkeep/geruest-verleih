@@ -29,7 +29,10 @@ app.use(
       ? {
           directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'"],
+            // Inline-JSON-LD (Schema.org, in index.html) per Hash freigegeben —
+            // hält die Policy streng (kein 'unsafe-inline'). Bei Änderung des
+            // ld+json-Blocks neu berechnen: siehe Hinweis in index.html.
+            scriptSrc: ["'self'", "'sha256-BaPNr04Y+T6B/kR9simb0/FaOleZYjzHZzTib3OtPco='"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
             imgSrc: ["'self'", "data:", "https:"],
             fontSrc: ["'self'", "https://fonts.gstatic.com"],
@@ -119,6 +122,15 @@ function buildQuote({ items, start, end, excludeBookingId = 0 }) {
 app.get("/api/health", (_req, res) => ok(res, { service: "geruestwerk", mail: mailEnabled(), time: new Date().toISOString() }));
 // Schlanker Healthcheck für den Fly-Proxy (siehe fly.toml).
 app.get("/healthz", (_req, res) => res.status(200).type("text").send("ok"));
+
+// ─── Besucherzähler: Erfassung öffentlich, Auswertung nur im Admin ───
+const visitDay = () => new Date().toISOString().slice(0, 10);
+// Zählt einen Besuch (pro Browser-Sitzung einmal, vom Frontend gesteuert).
+// Gibt bewusst KEINE Zahlen zurück — die Statistik sieht nur der Betreiber.
+app.post("/api/visit", (_req, res) => {
+  store.recordVisit(visitDay());
+  ok(res, {});
+});
 
 app.get("/api/products", (_req, res) => ok(res, { products: store.listProducts() }));
 
@@ -249,6 +261,9 @@ app.patch("/api/admin/bookings/:ref", requireAdmin, (req, res) => {
 });
 
 app.get("/api/admin/inquiries", requireAdmin, (_req, res) => ok(res, { inquiries: store.listInquiries() }));
+
+// Besucherstatistik — nur für den Betreiber.
+app.get("/api/admin/stats", requireAdmin, (_req, res) => ok(res, { stats: store.visitStats(visitDay()) }));
 
 // ─── Statisches Frontend + SPA-Fallback ───
 if (existsSync(DIST)) {

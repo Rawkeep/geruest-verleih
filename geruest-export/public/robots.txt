@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://ihre-domain.de/sitemap.xml
+Sitemap: https://geruestwerk-rheinmain.de/sitemap.xml

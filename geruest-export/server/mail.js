@@ -81,7 +81,7 @@ function customerHtml(b) {
   <p style="font-size:12px;color:#7a879c;margin:0">Die genannten Preise sind eine unverbindliche Schätzung zzgl. Auf-/Abbau, Lieferung und MwSt. Maßgeblich ist unser schriftliches Angebot.</p>
 </td></tr>
 <tr><td style="padding:18px 28px;background:#f4f6f9;font-size:12px;color:#7a879c">
-  GerüstWerk Rhein-Main GmbH · Industriestraße 14, 60314 Frankfurt am Main · Tel. 069 1234567
+  GerüstWerk Rhein-Main GmbH · Industriestraße 14, 60314 Frankfurt am Main · Tel. +49 (0)69 1234 567-0
 </td></tr>
 </table></td></tr></table></body></html>`;
 }

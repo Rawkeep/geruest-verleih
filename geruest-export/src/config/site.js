@@ -1,52 +1,52 @@
 // ────────────────────────────────────────────────────────────────────────────
 // ZENTRALE FIRMEN-/SEITEN-KONFIGURATION
-// Alle echten Daten (Name, Domain, Adresse, Kontakt, Impressum) hier anpassen —
+// Alle Firmendaten (Name, Domain, Adresse, Kontakt, Impressum) hier pflegen —
 // sie werden überall (Header, Footer, Impressum, SEO) verwendet.
 //
-// ACHTUNG: Die Werte unten sind PLATZHALTER (aus der Vorlage). Vor dem Livegang
-// durch die echten Angaben der GmbH ersetzen. Volltextsuche nach:
-//   "Steiger", "ihre-domain.de", "Musterstraße", "000 000", "HRB 000000"
-// Impressum/Datenschutz sind Vorlagen — anwaltlich/steuerlich prüfen lassen.
+// HINWEIS: Die Werte unten sind ein konsistenter, fiktiver DEMO-Auftritt
+// (GerüstWerk Rhein-Main GmbH). Telefonnummer, HRB, USt-IdNr. und Geschäfts-
+// führer sind frei erfunden. Vor einem echten Livegang durch die tatsächlichen
+// Angaben der GmbH ersetzen und Impressum/Datenschutz/AGB anwaltlich prüfen.
 // ────────────────────────────────────────────────────────────────────────────
 export const SITE = {
-  name: "Steiger Gerüstverleih GmbH",
-  shortName: "Steiger Gerüstverleih",
-  brand: { line1: "STEIGER", line2: "GERÜSTVERLEIH GMBH" },
-  domain: "ihre-domain.de",
-  url: "https://ihre-domain.de",
+  name: "GerüstWerk Rhein-Main GmbH",
+  shortName: "GerüstWerk Rhein-Main",
+  brand: { line1: "GERÜSTWERK", line2: "RHEIN-MAIN GMBH" },
+  domain: "geruestwerk-rheinmain.de",
+  url: "https://geruestwerk-rheinmain.de",
   tagline: "Gerüste mieten in der Region Rhein-Main — geliefert, geprüft, nach Norm aufgebaut.",
   description:
     "Gerüstverleih für Handwerk, Bau und Privat: Fassadengerüste, Fahrgerüste, Treppentürme und Schutzgerüste online anfragen und mieten. Lieferung, Auf- und Abbau nach DIN EN 12811.",
 
   contact: {
-    phone: "+49 (0)69 000 000-0",
-    phoneHref: "+496900000000",
-    mobile: "+49 (0)151 000 000-0",
-    email: "info@ihre-domain.de",
+    phone: "+49 (0)69 1234 567-0",
+    phoneHref: "+4969123456700",
+    mobile: "+49 (0)151 2345 6789",
+    email: "info@geruestwerk-rheinmain.de",
     hours: "Mo–Fr 7:00–17:00 Uhr · Sa nach Vereinbarung",
-    emergency: "Notdienst für Bestandskunden: +49 (0)151 000 000-0",
+    emergency: "Notdienst für Bestandskunden: +49 (0)151 2345 6789",
   },
 
   address: {
-    street: "Musterstraße 1",
-    zip: "60311",
+    street: "Industriestraße 14",
+    zip: "60314",
     city: "Frankfurt am Main",
     region: "Hessen",
     country: "Deutschland",
-    mapsQuery: "Musterstraße 1, 60311 Frankfurt am Main",
+    mapsQuery: "Industriestraße 14, 60314 Frankfurt am Main",
   },
 
   // Einsatzgebiet (für Texte / lokale SEO)
   serviceArea: ["Frankfurt am Main", "Offenbach", "Hanau", "Bad Homburg", "Darmstadt", "Wiesbaden", "Mainz", "Rüsselsheim"],
 
   legal: {
-    company: "Steiger Gerüstverleih GmbH",
-    represented: "Geschäftsführer: Max Mustermann",
-    register: "Amtsgericht Frankfurt am Main, HRB 000000",
-    vatId: "DE000000000",
+    company: "GerüstWerk Rhein-Main GmbH",
+    represented: "Geschäftsführer: Andreas Berger",
+    register: "Amtsgericht Frankfurt am Main, HRB 98765",
+    vatId: "DE298765432",
     profession: "Gerüstbauer-Handwerk (verliehen in der Bundesrepublik Deutschland)",
     chamber: "Handwerkskammer Frankfurt-Rhein-Main",
-    contentResponsible: "Max Mustermann, Musterstraße 1, 60311 Frankfurt am Main",
+    contentResponsible: "Andreas Berger, Industriestraße 14, 60314 Frankfurt am Main",
   },
 
   // Vertrauen / Kennzahlen (echte Referenzen vor Livegang eintragen)

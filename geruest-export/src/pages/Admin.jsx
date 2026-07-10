@@ -4,6 +4,8 @@ import Icon from "../components/Icon.jsx";
 import { api } from "../lib/api.js";
 import { eur, formatDate, STATUS_LABELS } from "../lib/format.js";
 
+const fmtCount = (n) => new Intl.NumberFormat("de-DE").format(Number(n) || 0);
+
 const STATUSES = ["angefragt", "bestaetigt", "abgeschlossen", "storniert"];
 const STATUS_BADGE = {
   angefragt: "badge--info",
@@ -17,6 +19,7 @@ export default function Admin() {
   const [token, setToken] = useState(() => sessionStorage.getItem("gw_admin_token") || "");
   const [authed, setAuthed] = useState(false);
   const [bookings, setBookings] = useState([]);
+  const [stats, setStats] = useState(null);
   const [filter, setFilter] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -39,6 +42,7 @@ export default function Admin() {
         setBookings(d.bookings);
         setAuthed(true);
         sessionStorage.setItem("gw_admin_token", tok);
+        api.adminStats(tok).then((s) => setStats(s.stats)).catch(() => {});
       } catch (err) {
         setError(err.status === 401 ? "Falsches Token." : err.message);
         setAuthed(false);
@@ -114,6 +118,32 @@ export default function Admin() {
         </div>
 
         {error && <div className="alert alert--err" style={{ marginTop: "1rem" }}>{error}</div>}
+
+        {stats && (
+          <div className="admin-stats">
+            <div className="stat-card">
+              <span className="stat-card__icon"><Icon name="users" size={20} /></span>
+              <div>
+                <div className="stat-card__value">{fmtCount(stats.total)}</div>
+                <div className="stat-card__label">Besucher gesamt</div>
+              </div>
+            </div>
+            <div className="stat-card">
+              <span className="stat-card__icon"><Icon name="calendar" size={20} /></span>
+              <div>
+                <div className="stat-card__value">{fmtCount(stats.today)}</div>
+                <div className="stat-card__label">Besucher heute</div>
+              </div>
+            </div>
+            <div className="stat-card">
+              <span className="stat-card__icon"><Icon name="check" size={20} /></span>
+              <div>
+                <div className="stat-card__value">{fmtCount(bookings.length)}</div>
+                <div className="stat-card__label">Anfragen{filter ? ` (${STATUS_LABELS[filter]})` : ""}</div>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div style={{ overflowX: "auto", marginTop: "1.5rem" }}>
           <table className="table">

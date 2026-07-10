@@ -11,7 +11,7 @@ const STEPS = [
 ];
 
 export default function Ablauf() {
-  useMeta("Ablauf", "In fünf einfachen Schritten vom Gerüst-Wunsch bis zum Abbau — so funktioniert die Miete bei Steiger.");
+  useMeta("Ablauf", "In fünf einfachen Schritten vom Gerüst-Wunsch bis zum Abbau — so funktioniert die Miete bei GerüstWerk Rhein-Main.");
   return (
     <>
       <PageHead

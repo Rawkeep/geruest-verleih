@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ihre-domain.de/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ihre-domain.de/katalog</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ihre-domain.de/leistungen</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ihre-domain.de/ueber-uns</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://ihre-domain.de/referenzen</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://ihre-domain.de/kontakt</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ihre-domain.de/mietanfrage</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ihre-domain.de/impressum</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://ihre-domain.de/datenschutz</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://ihre-domain.de/agb</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/katalog</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/leistungen</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/ueber-uns</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/referenzen</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/kontakt</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/mietanfrage</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/impressum</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/datenschutz</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://geruestwerk-rheinmain.de/agb</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>

@@ -1,5 +1,5 @@
 # ============================================================
-# Steiger Gerüstverleih — Container-Build
+# GerüstWerk Rhein-Main — Container-Build
 # Eine Origin: Express liefert API (/api/*) und das gebaute Frontend (dist/).
 # node:20-slim (Debian/glibc): better-sqlite3 zieht vorgebaute Binaries,
 # Kompilieren aus Quellcode entfällt (keine Build-Tools nötig).
